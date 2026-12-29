@@ -1,6 +1,7 @@
 
 package com.lab.postgres.connectivity;
 
+import com.lab.postgres.architecture.PostgreSQLProcessInspectionExperiment;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -20,11 +21,15 @@ public class DatabaseConnectivityRunner implements CommandLineRunner {
     private final ConnectionPoolContentionExperiment connectionPoolContentionExperiment;
     private final ConnectionPoolTimeoutExperiment connectionPoolTimeoutExperiment;
 
+    private final PostgreSQLProcessInspectionExperiment
+            postgreSQLProcessInspectionExperiment;
+
     public DatabaseConnectivityRunner(
-            ConnectionReuseExperiment connectionReuseExperiment, ConnectionPoolContentionExperiment connectionPoolContentionExperiment, ConnectionPoolTimeoutExperiment connectionPoolTimeoutExperiment) {
+            ConnectionReuseExperiment connectionReuseExperiment, ConnectionPoolContentionExperiment connectionPoolContentionExperiment, ConnectionPoolTimeoutExperiment connectionPoolTimeoutExperiment, PostgreSQLProcessInspectionExperiment postgreSQLProcessInspectionExperiment) {
         this.connectionReuseExperiment = connectionReuseExperiment;
         this.connectionPoolContentionExperiment = connectionPoolContentionExperiment;
         this.connectionPoolTimeoutExperiment = connectionPoolTimeoutExperiment;
+        this.postgreSQLProcessInspectionExperiment = postgreSQLProcessInspectionExperiment;
     }
 
     @Override
@@ -41,6 +46,9 @@ public class DatabaseConnectivityRunner implements CommandLineRunner {
         // connectionPoolContentionExperiment.run();
 
         // Experiment 3: Observe connection acquisition timeout. (enable time-out )
-        connectionPoolTimeoutExperiment.run();
+        // connectionPoolTimeoutExperiment.run();
+
+        // Architecture Experiment
+        postgreSQLProcessInspectionExperiment.run();
     }
 }
