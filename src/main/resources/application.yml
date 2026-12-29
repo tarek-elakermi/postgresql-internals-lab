@@ -2,4 +2,10 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres_internals_lab
     username: postgres
-    password: tarek
+    password: ${DB_PASSWORD}
+    ## second experiment
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 2
+    ## third experiment with time-out from hikariPool
+      connection-timeout: 5000
