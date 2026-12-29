@@ -14,7 +14,7 @@ PostgreSQL internals through controlled experiments.
 ## Technology Stack
 
 - Java 21
-- Spring Boot 3
+- Spring Boot 4
 - Maven
 - PostgreSQL 18
 - JDBC
