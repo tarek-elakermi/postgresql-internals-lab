@@ -1,6 +1,8 @@
 
 package com.lab.postgres.connectivity;
 
+import com.lab.postgres.strategy.RunLabExperiment;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
@@ -42,7 +44,8 @@ import java.util.concurrent.Future;
  * so PostgreSQL has not received a query from it.
  */
 @Component
-public class ConnectionPoolTimeoutExperiment {
+@Qualifier("M0_Observe_PostgreSQL_pool_timeout")
+public class ConnectionPoolTimeoutExperiment implements RunLabExperiment {
 
     private final DataSource dataSource;
 
@@ -50,6 +53,8 @@ public class ConnectionPoolTimeoutExperiment {
         this.dataSource = dataSource;
     }
 
+
+    @Override
     public void run() throws Exception {
 
         System.out.println("\n--------------------------------------");

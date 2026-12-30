@@ -1,6 +1,8 @@
 package com.lab.postgres.connectivity;
 
 
+import com.lab.postgres.strategy.RunLabExperiment;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
@@ -42,7 +44,8 @@ import java.util.concurrent.Future;
  * database connection in pg_stat_activity.
  */
 @Component
-public class ConnectionPoolContentionExperiment {
+@Qualifier("M0_Observe_PostgreSQL_pool_contention")
+public class ConnectionPoolContentionExperiment implements RunLabExperiment {
 
 
     private final DataSource dataSource;
@@ -51,6 +54,7 @@ public class ConnectionPoolContentionExperiment {
         this.dataSource = dataSource;
     }
 
+    @Override
     public void run() throws Exception {
 
         System.out.println("\n--------------------------------------");
@@ -148,9 +152,7 @@ public class ConnectionPoolContentionExperiment {
         System.out.println("--------------------------------------");
         System.out.println("EXPERIMENT 2 COMPLETED");
         System.out.println("--------------------------------------\n");
-
     }
-
 
     private int getBackendPid (Connection connection) throws Exception {
         try (
@@ -162,8 +164,6 @@ public class ConnectionPoolContentionExperiment {
         }
 
     }
-
-
 
 
 
