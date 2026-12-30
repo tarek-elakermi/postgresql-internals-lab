@@ -39,6 +39,11 @@ public class ConnectionReuseExperiment {
 
     public void run() {
 
+        System.out.println("\n======================================");
+        System.out.println("M0 - POSTGRESQL CONNECTIVITY LAB");
+        System.out.println("======================================");
+
+
         System.out.println("\n--------------------------------------");
         System.out.println("EXPERIMENT 1: CONNECTION REUSE");
         System.out.println("--------------------------------------");
