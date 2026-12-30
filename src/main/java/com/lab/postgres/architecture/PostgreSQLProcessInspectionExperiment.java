@@ -35,7 +35,7 @@ public class PostgreSQLProcessInspectionExperiment {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public void run() {
+    public void run() throws InterruptedException {
         System.out.println("\n======================================");
         System.out.println("M1 - EXPERIMENT 1: PROCESS INSPECTION");
         System.out.println("======================================");
@@ -111,11 +111,16 @@ public class PostgreSQLProcessInspectionExperiment {
         System.out.println("\nJAVA APPLICATION BACKEND PID: "
                 + currentBackendPid);
 
-        System.out.println("\nJAVA BACKEND WILL NOW SLEEP FOR 30 SECONDS...");
-
-        jdbcTemplate.execute("SELECT pg_sleep(30)");
-
-        System.out.println("JAVA BACKEND SLEEP COMPLETED.");
+//        System.out.println("\nJAVA BACKEND WILL NOW SLEEP FOR 30 SECONDS...");
+//
+//        jdbcTemplate.execute("SELECT pg_sleep(30)");
+//
+//        System.out.println("JAVA BACKEND SLEEP COMPLETED.");
+//
+//        System.out.println("Keeping application alive for 30 seconds...");
+//        Thread.sleep(30_000);
+//
+//        System.out.println("Observation period completed.");
 
         System.out.println("\n======================================");
         System.out.println("M1 EXPERIMENT 1 COMPLETED");
