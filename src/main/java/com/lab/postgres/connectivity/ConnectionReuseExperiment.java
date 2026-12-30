@@ -1,6 +1,8 @@
 
 package com.lab.postgres.connectivity;
 
+import com.lab.postgres.strategy.RunLabExperiment;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
@@ -29,7 +31,8 @@ import org.springframework.stereotype.Component;
  * The PID may differ if another connection is selected from the pool.
  */
 @Component
-public class ConnectionReuseExperiment {
+@Qualifier("M0_Observe_PostgreSQL_connection_reuse")
+public class ConnectionReuseExperiment implements RunLabExperiment {
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -37,7 +40,8 @@ public class ConnectionReuseExperiment {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public void run() {
+    @Override
+    public void run() throws Exception {
 
         System.out.println("\n======================================");
         System.out.println("M0 - POSTGRESQL CONNECTIVITY LAB");

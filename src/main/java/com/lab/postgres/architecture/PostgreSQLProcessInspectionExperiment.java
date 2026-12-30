@@ -1,6 +1,8 @@
 package com.lab.postgres.architecture;
 
 
+import com.lab.postgres.strategy.RunLabExperiment;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.info.ProcessInfo;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
@@ -26,7 +28,8 @@ import java.util.stream.Collectors;
  * information about server processes and database sessions.
  */
 @Component
-public class PostgreSQLProcessInspectionExperiment {
+@Qualifier("M1_Observe_PostgreSQL_process_inspection")
+public class PostgreSQLProcessInspectionExperiment implements RunLabExperiment {
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -35,7 +38,8 @@ public class PostgreSQLProcessInspectionExperiment {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public void run() throws InterruptedException {
+    @Override
+    public void run() throws Exception {
         System.out.println("\n======================================");
         System.out.println("M1 - EXPERIMENT 1: PROCESS INSPECTION");
         System.out.println("======================================");
@@ -126,10 +130,8 @@ public class PostgreSQLProcessInspectionExperiment {
         System.out.println("M1 EXPERIMENT 1 COMPLETED");
         System.out.println("======================================\n");
 
-
-
-
     }
+
 
     /**
      * Represents one PostgreSQL process/session observation.

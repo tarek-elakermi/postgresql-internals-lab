@@ -1,11 +1,14 @@
 package com.lab.postgres.architecture;
 
 
+import com.lab.postgres.strategy.RunLabExperiment;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
-public class CheckpointInspectionExperiment {
+@Qualifier("M1_Observe_PostgreSQL_checkpoint_inspection")
+public class CheckpointInspectionExperiment implements RunLabExperiment {
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -25,7 +28,36 @@ public class CheckpointInspectionExperiment {
             from pg_stat_checkpointer
             """;
 
-    public void run() {
+
+
+    private CheckpointStats getCheckpointStats() {
+        return jdbcTemplate.queryForObject(
+                CHECKPOINT_STAT_SQL,
+                (rs,rowNum) -> new CheckpointStats(
+                        rs.getLong("num_timed"),
+                        rs.getLong("num_requested"),
+                        rs.getLong("num_done"),
+                        rs.getDouble("write_time"),
+                        rs.getDouble("sync_time"),
+                        rs.getLong("buffers_written"),
+                        rs.getLong("slru_written")
+                )
+        );
+    }
+
+    private void printStats(CheckpointStats stats) {
+
+        System.out.println("Timed checkpoints: " + stats.numTimed());
+        System.out.println("Requested checkpoints: " + stats.numRequested());
+        System.out.println("Completed checkpoints: " + stats.numDone());
+        System.out.println("Write time (ms): " + stats.writeTime());
+        System.out.println("Sync time (ms): " + stats.syncTime());
+        System.out.println("Buffers written: " + stats.buffersWritten());
+        System.out.println("SLRU buffers written: " + stats.slruWritten());
+    }
+
+    @Override
+    public void run() throws Exception {
         System.out.println("\n==========================================");
         System.out.println("POSTGRESQL CHECKPOINT EXPERIMENT");
         System.out.println("==========================================");
@@ -72,35 +104,7 @@ public class CheckpointInspectionExperiment {
         System.out.println("\n==========================================");
         System.out.println("EXPERIMENT FINISHED");
         System.out.println("==========================================");
-
     }
-
-    private CheckpointStats getCheckpointStats() {
-        return jdbcTemplate.queryForObject(
-                CHECKPOINT_STAT_SQL,
-                (rs,rowNum) -> new CheckpointStats(
-                        rs.getLong("num_timed"),
-                        rs.getLong("num_requested"),
-                        rs.getLong("num_done"),
-                        rs.getDouble("write_time"),
-                        rs.getDouble("sync_time"),
-                        rs.getLong("buffers_written"),
-                        rs.getLong("slru_written")
-                )
-        );
-    }
-
-    private void printStats(CheckpointStats stats) {
-
-        System.out.println("Timed checkpoints: " + stats.numTimed());
-        System.out.println("Requested checkpoints: " + stats.numRequested());
-        System.out.println("Completed checkpoints: " + stats.numDone());
-        System.out.println("Write time (ms): " + stats.writeTime());
-        System.out.println("Sync time (ms): " + stats.syncTime());
-        System.out.println("Buffers written: " + stats.buffersWritten());
-        System.out.println("SLRU buffers written: " + stats.slruWritten());
-    }
-
 
 
     private record CheckpointStats(

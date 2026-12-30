@@ -1,11 +1,14 @@
 
 package com.lab.postgres.startPoint;
 
+import com.lab.postgres.architecture.BufferWriteInspectionExperiment;
 import com.lab.postgres.architecture.CheckpointInspectionExperiment;
 import com.lab.postgres.architecture.PostgreSQLProcessInspectionExperiment;
 import com.lab.postgres.connectivity.ConnectionPoolContentionExperiment;
 import com.lab.postgres.connectivity.ConnectionPoolTimeoutExperiment;
 import com.lab.postgres.connectivity.ConnectionReuseExperiment;
+import com.lab.postgres.strategy.RunLabExperiment;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -21,26 +24,24 @@ import org.springframework.stereotype.Component;
 @Component
 public class DatabaseConnectivityRunner implements CommandLineRunner {
 
-    private final ConnectionReuseExperiment connectionReuseExperiment;
-    private final ConnectionPoolContentionExperiment connectionPoolContentionExperiment;
-    private final ConnectionPoolTimeoutExperiment connectionPoolTimeoutExperiment;
-    private final CheckpointInspectionExperiment checkpointInspectionExperiment;
-
-    private final PostgreSQLProcessInspectionExperiment
-            postgreSQLProcessInspectionExperiment;
+    private final RunLabExperiment runLabExperiment;
 
     public DatabaseConnectivityRunner(
-            ConnectionReuseExperiment connectionReuseExperiment, ConnectionPoolContentionExperiment connectionPoolContentionExperiment, ConnectionPoolTimeoutExperiment connectionPoolTimeoutExperiment, CheckpointInspectionExperiment checkpointInspectionExperiment, PostgreSQLProcessInspectionExperiment postgreSQLProcessInspectionExperiment) {
-        this.connectionReuseExperiment = connectionReuseExperiment;
-        this.connectionPoolContentionExperiment = connectionPoolContentionExperiment;
-        this.connectionPoolTimeoutExperiment = connectionPoolTimeoutExperiment;
-        this.checkpointInspectionExperiment = checkpointInspectionExperiment;
-        this.postgreSQLProcessInspectionExperiment = postgreSQLProcessInspectionExperiment;
+            //@Qualifier("M0_Observe_PostgreSQL_connection_reuse")
+            //@Qualifier("M0_Observe_PostgreSQL_pool_contention")
+            //@Qualifier("M0_Observe_PostgreSQL_pool_timeout")
+            //@Qualifier("M1_Observe_PostgreSQL_process_inspection")
+            //@Qualifier("M1_Observe_PostgreSQL_checkpoint_inspection")
+            //@Qualifier("M1_Observe_PostgreSQL_buffer_write_inspection")
+            //@Qualifier("M1_Observe_PostgreSQL_sql_io_inspection")
+            @Qualifier("M1_Observe_PostgreSQL_java_buffer_pressure")
+            RunLabExperiment runLabExperiment) {
+
+        this.runLabExperiment = runLabExperiment;
     }
 
     @Override
     public void run(String... args) throws Exception {
-
 
         // Experiment 1: Observe PostgreSQL connection reuse.
         // connectionReuseExperiment.run();
@@ -56,6 +57,12 @@ public class DatabaseConnectivityRunner implements CommandLineRunner {
         // m1.0
         // postgreSQLProcessInspectionExperiment.run();
         // m1.1
-        checkpointInspectionExperiment.run();
+        // checkpointInspectionExperiment.run();
+        // M1.2 - Buffer writing inspection
+        //bufferWriteInspectionExperiment.run();
+
+        /** From now on, I am delegating the calls to a strategy pattern for more simplicity **/
+
+        runLabExperiment.run();
     }
 }
